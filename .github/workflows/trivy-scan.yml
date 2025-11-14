@@ -1,21 +1,18 @@
-name: Trivy Scan Deployment
-
 on:
   push:
     branches:
       - main
   pull_request:
-
 jobs:
   trivy-scan:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
-
-    - name: Set up Trivy
-      uses: aquasecurity/trivy-action   # <- version correcte
-
-    - name: Scan deployment.yaml
-      run: trivy fs --exit-code 1 --severity HIGH,CRITICAL deployment.yaml
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@0.28.0  # version obligatoire !
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
